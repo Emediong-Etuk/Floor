@@ -156,6 +156,22 @@ pnpm e2e:testnet        # testnet: mint → protect → crash → keeper fills (
 CI runs contracts (fmt, build, test, coverage), TypeScript (lint, typecheck, test, build) and
 the app e2e on every push.
 
+## How it was built
+
+**1. Research.** The first step was collecting the official addresses, price feeds and limits for Monad, Pyth and 0x, each with its source, in [`docs/addresses.md`](docs/addresses.md).
+
+**2. The contracts.** `FloorOrders` was built with mock prices and mock exchanges. The tests include exchanges that try to cheat by paying too little or taking too much.
+
+**3. Rehearsing the deployment.** The scripts were run locally and on a copy of Monad mainnet before anything was put on testnet.
+
+**4. The keeper.** It uses the same maths as the contract. Shared test values are checked in both Solidity and TypeScript, so the two can't drift apart.
+
+**5. The phone app.** Email login, the sliders and the plain-English summary were designed for someone who has never placed a trading order. Push alerts were then added and checked on a real phone.
+
+**6. Leaving something out.** Signing in with your own wallet was added, then removed, which kept the app to one simple way in.
+
+[`PROGRESS.md`](PROGRESS.md) has the plan and results for each phase.
+
 ## Limitations
 
 - **Not audited.** Hackathon software.
